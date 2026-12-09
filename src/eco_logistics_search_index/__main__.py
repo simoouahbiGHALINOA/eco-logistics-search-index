@@ -1,22 +1,32 @@
-"""Run a synthetic movement ledger example."""
+"""Run a small shipment lookup example."""
 
-import gc
+import json
 import os
-from tempfile import mkstemp
+import tempfile
 
-from . import EcoLogisticsSearchIndexStore
+from . import LogisticsSearchIndex, Shipment
 
 
 def main() -> None:
-    descriptor, database = mkstemp(suffix=".sqlite")
+    descriptor, database = tempfile.mkstemp(suffix=".sqlite")
     os.close(descriptor)
     try:
-        store = EcoLogisticsSearchIndexStore(database)
-        record = store.append({"kind": "movement", "status": "active"})
-        print(record)
-        print(f"verified={store.verify()}")
+        index = LogisticsSearchIndex(database)
+        index.index_shipment(
+            Shipment(
+                shipment_id="SHP-1042",
+                origin="Rotterdam",
+                destination="Lyon",
+                route=("Antwerp", "Brussels", "Paris"),
+                status="in transit",
+                carrier="Northstar Freight",
+                mode="rail",
+                notes="Temperature-controlled medical supplies",
+            )
+        )
+        for result in index.search("Antwerp Lyon", limit=3):
+            print(json.dumps({"shipment": result.document, "score": round(result.score, 3)}))
     finally:
-        gc.collect()
         if os.path.exists(database):
             os.unlink(database)
 

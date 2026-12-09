@@ -1,17 +1,15 @@
 # Architecture
 
-## Purpose
+## Domain model
 
-A local inverted-index search engine with ranking, indexing, and exact-match verification.
+`Shipment` is the searchable catalog record: shipment ID, origin, destination, status, ordered route stops, carrier, transport mode, and free-text notes. The domain API validates non-empty identifiers, endpoints, and status before indexing. An upsert replaces the prior document with the same ID.
 
-## Domain
+## Index and ranking
 
-The service is scoped to logistics operations shipments and movement records.
+`LogisticsSearchIndex` adapts shipment records to the reusable `SQLiteInvertedIndex`. SQLite stores canonical JSON documents, field-level token counts (postings), and field lengths. Postings are indexed by term and document. Search gathers candidate documents by query terms, applies optional exact field filters, and calculates a BM25-style score using inverse document frequency and length normalization. Field weights favor route stops, endpoints, and IDs over notes. Ordered phrase and whole-field matches boost scores. Results sort by descending score, then shipment ID for deterministic ties.
 
-## Persistence
-
-Records use SQLite and immutable digest-linked event rows. Verification recomputes every digest in sequence order.
+Search is local and synchronous; an empty/punctuation-only query returns no results. `remove_shipment` removes the record and its postings through SQLite foreign-key cascades. The existing digest-linked `EcoLogisticsSearchIndexStore` is retained as a compatibility API, separate from searchable shipment data.
 
 ## Boundaries
 
-External systems, identity providers, distributed transactions, and cloud hosting are intentionally not included.
+The database is an application-owned local SQLite file. The package does not provide synchronization across replicas, external carrier APIs, geospatial routing, access control, or deployment hosting. `docs/index.html` is a static project overview; the Pages workflow publishes `docs/` from `main`.
