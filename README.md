@@ -95,3 +95,15 @@ for related projects and shared tooling.
 [Repository](https://github.com/simoouahbiGHALINOA/eco-logistics-search-index) | [README](https://github.com/simoouahbiGHALINOA/eco-logistics-search-index#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-logistics-search-index/blob/main/LICENSE.md)
 
 </div>
+
+<!-- ECO-SYS PROFILE START -->
+## 🚚 Logistics Search Index
+
+**About 📦:** Offline Python search index for shipment records and 🔎 route-stop discovery with field-aware BM25-style ranking. | ECO-SYS
+
+📚 **Website:** [https://simoouahbighalinoa.github.io/eco-logistics-search-index/](https://simoouahbighalinoa.github.io/eco-logistics-search-index/)
+
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🥜
+
+🦀 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+<!-- ECO-SYS PROFILE END -->
